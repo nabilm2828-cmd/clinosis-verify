@@ -1,7 +1,7 @@
 // CLINOSIS prescription page: the pharmacist sees whether the prescription is
 // genuine (SPEC §20.16); the patient sees their drugs and sets medicine reminders
 // on their own phone (SPEC §20.54). Nothing leaves the phone.
-import { checkRx, drName, parseDays, parseDose, doseTimes, clock, firstDay, buildIcs, rxId, androidLinks, lensNum, transpose } from './rx-core.js?v=9'
+import { checkRx, drName, parseDays, parseDose, doseTimes, clock, firstDay, buildIcs, rxId, androidLinks, lensNum, transpose } from './rx-core.js?v=10'
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const $ = (sel, root = document) => root.querySelector(sel)
@@ -82,16 +82,17 @@ const REPORT_KIND = { medical: 'تقرير طبي', sick_leave: 'إجازة مر
   referral: 'خطاب تحويل', peds_growth: 'تقرير نمو وتطور', peds_school: 'شهادة لياقة للحضانة / المدرسة', cardio_summary: 'تقرير حالة القلب',
   cardio_clearance: 'تقرير لياقة قلبية قبل إجراء', cardio_sports: 'شهادة لياقة قلبية للرياضة', physio_progress: 'تقرير تقدم العلاج الطبيعي',
   physio_discharge: 'تقرير إنهاء العلاج الطبيعي', derm_condition: 'تقرير حالة جلدية', derm_procedure: 'تقرير إجراء جلدية', derm_biopsy: 'طلب فحص عينة',
-  eye_report: 'تقرير عيون', eye_driving: 'شهادة نظر لرخصة القيادة' }
+  eye_report: 'تقرير عيون', eye_driving: 'شهادة نظر لرخصة القيادة',
+  ob_report: 'تقرير متابعة حمل', ob_maternity: 'إجازة وضع', ob_travel: 'شهادة لياقة للسفر أثناء الحمل' }
 const RESULT = { fit: 'لائق طبيًا', restricted: 'لائق طبيًا بقيود', unfit: 'غير لائق طبيًا' }
 
 function showReport(out, r) {
   let line = ''
-  if (r.kind === 'sick_leave' && r.from && r.days) {
+  if ((r.kind === 'sick_leave' || r.kind === 'ob_maternity') && r.from && r.days) {
     const end = new Date(r.from + 'T00:00:00')
     end.setDate(end.getDate() + Number(r.days) - 1)
     const last = `${String(end.getDate()).padStart(2, '0')}/${String(end.getMonth() + 1).padStart(2, '0')}/${end.getFullYear()}`
-    line = `إجازة <span class="num">${esc(r.days)}</span> يوم، من <span class="num">${esc(dmy(r.from))}</span> لحد <span class="num">${esc(last)}</span>`
+    line = `${r.kind === 'ob_maternity' ? 'إجازة وضع' : 'إجازة'} <span class="num">${esc(r.days)}</span> يوم، من <span class="num">${esc(dmy(r.from))}</span> لحد <span class="num">${esc(last)}</span>`
   } else if (r.kind === 'fitness' && r.result) {
     line = `${esc(RESULT[r.result] || r.result)}${r.purpose ? ` لـ <bdi>${esc(r.purpose)}</bdi>` : ''}`
   }

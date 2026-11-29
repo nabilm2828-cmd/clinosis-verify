@@ -63,7 +63,7 @@ export async function checkRx(code) {
     const [a = '', b = ''] = detail.split('\x1d')
     return {
       ok: true, type: 'report', clinic, doctor: dr, date: day, no, kind, patient,
-      from: kind === 'sick_leave' ? a : '', days: kind === 'sick_leave' ? b : '',
+      from: kind === 'sick_leave' || kind === 'ob_maternity' ? a : '', days: kind === 'sick_leave' || kind === 'ob_maternity' ? b : '',
       result: kind === 'fitness' ? a : '', purpose: kind === 'fitness' ? b : '',
     }
   }
