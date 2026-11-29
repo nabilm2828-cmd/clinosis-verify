@@ -84,7 +84,8 @@ const REPORT_KIND = { medical: 'تقرير طبي', sick_leave: 'إجازة مر
   physio_discharge: 'تقرير إنهاء العلاج الطبيعي', derm_condition: 'تقرير حالة جلدية', derm_procedure: 'تقرير إجراء جلدية', derm_biopsy: 'طلب فحص عينة',
   eye_report: 'تقرير عيون', eye_driving: 'شهادة نظر لرخصة القيادة',
   ob_report: 'تقرير متابعة حمل', ob_maternity: 'إجازة وضع', ob_travel: 'شهادة لياقة للسفر أثناء الحمل',
-  im_chronic: 'تقرير مرض مزمن' }
+  im_chronic: 'تقرير مرض مزمن', ortho_injury: 'تقرير إصابة', ortho_work: 'شهادة لياقة للرجوع للشغل أو الرياضة',
+  dental_report: 'تقرير أسنان' }
 const RESULT = { fit: 'لائق طبيًا', restricted: 'لائق طبيًا بقيود', unfit: 'غير لائق طبيًا' }
 
 function showReport(out, r) {
