@@ -85,7 +85,7 @@ const REPORT_KIND = { medical: 'تقرير طبي', sick_leave: 'إجازة مر
   eye_report: 'تقرير عيون', eye_driving: 'شهادة نظر لرخصة القيادة',
   ob_report: 'تقرير متابعة حمل', ob_maternity: 'إجازة وضع', ob_travel: 'شهادة لياقة للسفر أثناء الحمل',
   im_chronic: 'تقرير مرض مزمن', ortho_injury: 'تقرير إصابة', ortho_work: 'شهادة لياقة للرجوع للشغل أو الرياضة',
-  endo_report: 'تقرير سكر وغدد', endo_travel: 'خطاب سفر لمريض سكر (الإنسولين والأجهزة)',
+  endo_report: 'تقرير سكر وغدد', endo_travel: 'خطاب سفر لمريض سكر (الإنسولين والأجهزة)', nu_report: 'تقرير تغذية',
   dental_report: 'تقرير أسنان' }
 const RESULT = { fit: 'لائق طبيًا', restricted: 'لائق طبيًا بقيود', unfit: 'غير لائق طبيًا' }
 
